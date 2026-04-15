@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///Users/yanoakihiko/Downloads/josler_checklist_simple_4.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="J-OSLER">
+<title>高知医療センター総合診療科 内科専門医研修修了要件チェックリスト</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic Pro", sans-serif; background: #f5f5f3; min-height: 100vh; padding: 1.25rem 1rem 3rem; }
+.container { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 1.25rem; line-height: 1.5; }
+h1 span { font-size: 12px; color: #666; font-weight: 400; display: block; margin-top: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.tab { font-size: 14px; padding: 8px 16px; border-radius: 20px; border: 1px solid #ccc; background: none; color: #666; cursor: pointer; -webkit-appearance: none; }
+.tab.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.tab-badge { font-size: 11px; margin-left: 4px; opacity: 0.7; }
+.progress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; }
+.progress-bar-outer { height: 8px; background: #e0e0e0; border-radius: 4px; flex: 1; overflow: hidden; }
+.progress-bar-inner { height: 8px; border-radius: 4px; transition: width 0.4s cubic-bezier(.22,.68,0,1.2); background: #1D9E75; }
+.progress-text { font-size: 12px; color: #888; min-width: 44px; text-align: right; }
+.reset-btn { font-size: 12px; color: #888; background: none; border: 1px solid #ddd; border-radius: 8px; padding: 6px 10px; -webkit-appearance: none; }
+.level-row { display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; min-height: 28px; }
+.level-badge { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 12px; }
+.xp-text { font-size: 12px; color: #888; }
+.streak { font-size: 12px; color: #888; margin-left: auto; }
+.section { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+.sec-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #f9f9f9; cursor: pointer; }
+.sec-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; transition: background 0.3s; }
+.sec-title { font-size: 14px; font-weight: 500; color: #1a1a1a; flex: 1; }
+.sec-tag { font-size: 10px; padding: 2px 7px; border-radius: 8px; margin-left: 5px; font-weight: 400; }
+.tag-global { background: #FFF3CD; color: #856404; }
+.tag-yearly { background: #E8F4FF; color: #185FA5; }
+.sec-badge { font-size: 12px; color: #888; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 2px 8px; white-space: nowrap; }
+.sec-arrow { font-size: 13px; color: #bbb; transition: transform 0.2s; }
+.item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-top: 1px solid #f0f0f0; cursor: pointer; }
+.item:active { background: #f5f5f5; }
+.item:first-child { border-top: none; }
+.item-cb { width: 22px; height: 22px; border: 1.5px solid #ccc; border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.item-cb.checked { background: #1D9E75; border-color: #1D9E75; }
+.item-cb.checked::after { content: ''; display: block; width: 11px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(0,-1px); }
+.item-label { font-size: 14px; color: #1a1a1a; line-height: 1.5; flex: 1; }
+.item-label.done { color: #bbb; text-decoration: line-through; }
+.item-note { font-size: 12px; color: #999; margin-top: 3px; }
+.collapsed .sec-body { display: none; }
+.collapsed .sec-arrow { transform: rotate(-90deg); }
+.nendo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 12px 14px; }
+.nendo-card { background: #f9f9f9; border-radius: 8px; padding: 10px; }
+.nendo-card.highlight { border: 1px solid #B5D4F4; }
+.nendo-label { font-size: 11px; font-weight: 500; color: #888; margin-bottom: 5px; }
+.nendo-row { font-size: 11px; color: #888; line-height: 1.6; }
+.nendo-row span { color: #1a1a1a; font-weight: 500; }
+.toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(60px); background: #1a1a1a; color: #fff; font-size: 14px; padding: 10px 20px; border-radius: 20px; opacity: 0; transition: all 0.35s cubic-bezier(.22,.68,0,1.2); pointer-events: none; z-index: 9998; white-space: nowrap; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+.save-hint { font-size: 12px; color: #aaa; text-align: center; margin-top: 1.5rem; line-height: 1.8; padding: 12px; background: #fff; border-radius: 10px; border: 1px solid #eee; }
+</style>
+</head>
+<body>
+<canvas id="cc"></canvas>
+<div class="toast" id="toast"></div>
+<div class="container">
+<h1>高知医療センター 総合診療科<span>内科専門医研修 修了要件チェックリスト</span></h1>
+<div class="tabs" id="tabs"><button class="tab active" id="tab-y1" onclick="switchYear(&#39;y1&#39;)">1 年目<span class="tab-badge" id="tabbadge-y1">0/9</span></button><button class="tab" id="tab-y2" onclick="switchYear(&#39;y2&#39;)">2 年目<span class="tab-badge" id="tabbadge-y2">0/9</span></button><button class="tab" id="tab-y3" onclick="switchYear(&#39;y3&#39;)">3 年目<span class="tab-badge" id="tabbadge-y3">0/9</span></button></div>
+<div class="progress-row">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="pbar" style="width: 0%; background: rgb(159, 225, 203);"></div></div>
+  <span class="progress-text" id="ptxt">0 / 9</span>
+  <button class="reset-btn" onclick="resetCurrent()">この年をリセット</button>
+</div>
+<div class="level-row">
+  <span class="level-badge" id="level-badge" style="background: rgba(159, 225, 203, 0.2); color: rgb(159, 225, 203);">Lv.1 見習い</span>
+  <span class="xp-text" id="xp-text">0 XP</span>
+  <span class="streak" id="streak-text"></span>
+</div>
+<div id="sections"><div class="section" id="sec-cases"><div class="sec-header" onclick="toggleSection(&#39;cases&#39;)"><div class="sec-dot" id="dot-cases" style="background:#1D9E75"></div><span class="sec-title">症例数・疾患群<span class="sec-tag tag-global">3年通じて</span></span><span class="sec-badge" id="badge-cases">0 / 2</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="item" onclick="toggleItem(&#39;g_c1&#39;,&#39;cases&#39;,&#39;global&#39;)"><div class="item-cb" id="cb-cases-g_c1"></div><div style="flex:1"><div class="item-label" id="lbl-cases-g_c1">主担当医として 120 症例以上</div><div class="item-note">外来は最大 12（登録症例の 1 割以内）</div> </div></div><div class="item" onclick="toggleItem(&#39;g_c2&#39;,&#39;cases&#39;,&#39;global&#39;)"><div class="item-cb" id="cb-cases-g_c2"></div><div style="flex:1"><div class="item-label" id="lbl-cases-g_c2">56 疾患群以上</div><div class="item-note">詳細は J-OSLER の疾患群一覧表を参照</div> </div></div></div></div><div class="section" id="sec-rekishi"><div class="sec-header" onclick="toggleSection(&#39;rekishi&#39;)"><div class="sec-dot" id="dot-rekishi" style="background:#378ADD"></div><span class="sec-title">病歴要約<span class="sec-tag tag-global">3年通じて</span></span><span class="sec-badge" id="badge-rekishi">0 / 1</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="item" onclick="toggleItem(&#39;g_r1&#39;,&#39;rekishi&#39;,&#39;global&#39;)"><div class="item-cb" id="cb-rekishi-g_r1"></div><div style="flex:1"><div class="item-label" id="lbl-rekishi-g_r1">病歴要約 29 編すべて二次査読受理（accept）済み</div><div class="item-note">外来症例は 7 編以内。各分野の内訳は J-OSLER 参照</div> </div></div></div></div><div class="section" id="sec-gakujutsu"><div class="sec-header" onclick="toggleSection(&#39;gakujutsu&#39;)"><div class="sec-dot" id="dot-gakujutsu" style="background:#BA7517"></div><span class="sec-title">学術活動<span class="sec-tag tag-global">3年通じて</span></span><span class="sec-badge" id="badge-gakujutsu">0 / 2</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="item" onclick="toggleItem(&#39;g_g1&#39;,&#39;gakujutsu&#39;,&#39;global&#39;)"><div class="item-cb" id="cb-gakujutsu-g_g1"></div><div style="flex:1"><div class="item-label" id="lbl-gakujutsu-g_g1">学会発表または論文発表 2 件以上（筆頭者）</div><div class="item-note">症例報告・臨床研究・基礎研究いずれも可</div> </div></div><div class="item" onclick="toggleItem(&#39;g_g2&#39;,&#39;gakujutsu&#39;,&#39;global&#39;)"><div class="item-cb" id="cb-gakujutsu-g_g2"></div><div style="flex:1"><div class="item-label" id="lbl-gakujutsu-g_g2">JMECC（内科救急講習会）受講</div> </div></div></div></div><div class="section" id="sec-academic_y"><div class="sec-header" onclick="toggleSection(&#39;academic_y&#39;)"><div class="sec-dot" id="dot-academic_y" style="background:#BA7517"></div><span class="sec-title">講習会（年次）<span class="sec-tag tag-yearly">年次ごと</span></span><span class="sec-badge" id="badge-academic_y">0 / 2</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="item" onclick="toggleItem(&#39;y_a1&#39;,&#39;academic_y&#39;,&#39;yearly&#39;)"><div class="item-cb" id="cb-academic_y-y_a1"></div><div style="flex:1"><div class="item-label" id="lbl-academic_y-y_a1">内科系学術集会・企画に年 2 回以上参加</div><div class="item-note">日本内科学会講演会、年次講演会、CPC、サブスペ学術集会 等</div> </div></div><div class="item" onclick="toggleItem(&#39;y_a2&#39;,&#39;academic_y&#39;,&#39;yearly&#39;)"><div class="item-cb" id="cb-academic_y-y_a2"></div><div style="flex:1"><div class="item-label" id="lbl-academic_y-y_a2">医療倫理・医療安全・感染対策講習会 年 2 回以上</div><div class="item-note">異なる組み合わせで年 2 回以上</div> </div></div></div></div><div class="section" id="sec-hyoka"><div class="sec-header" onclick="toggleSection(&#39;hyoka&#39;)"><div class="sec-dot" id="dot-hyoka" style="background:#7F77DD"></div><span class="sec-title">評価・記録<span class="sec-tag tag-yearly">年次ごと</span></span><span class="sec-badge" id="badge-hyoka">0 / 2</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="item" onclick="toggleItem(&#39;y_e1&#39;,&#39;hyoka&#39;,&#39;yearly&#39;)"><div class="item-cb" id="cb-hyoka-y_e1"></div><div style="flex:1"><div class="item-label" id="lbl-hyoka-y_e1">メディカルスタッフによる 360 度評価（年複数回）</div> </div></div><div class="item" onclick="toggleItem(&#39;y_e2&#39;,&#39;hyoka&#39;,&#39;yearly&#39;)"><div class="item-cb" id="cb-hyoka-y_e2"></div><div style="flex:1"><div class="item-label" id="lbl-hyoka-y_e2">逆評価（指導医・プログラムへの評価）の実施</div> </div></div></div></div><div class="section" id="sec-nendo"><div class="sec-header" onclick="toggleSection(&#39;nendo&#39;)"><div class="sec-dot" style="background:#888"></div><span class="sec-title">年次目安（参考）</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="nendo-grid"><div class="nendo-card highlight"><div class="nendo-label">1 年目（目安）</div><div class="nendo-row">症例：<span>40 症例</span></div><div class="nendo-row">疾患群：<span>20 疾患群</span></div><div class="nendo-row">病歴要約：<span>10 編登録</span></div></div><div class="nendo-card"><div class="nendo-label">2 年目（目安）</div><div class="nendo-row">症例：<span>80 症例</span></div><div class="nendo-row">疾患群：<span>45 疾患群</span></div><div class="nendo-row">病歴要約：<span>29 編登録</span></div></div><div class="nendo-card"><div class="nendo-label">3 年目（修了要件）</div><div class="nendo-row">症例：<span>120 症例以上</span></div><div class="nendo-row">疾患群：<span>56 疾患群以上</span></div><div class="nendo-row">病歴要約：<span>29 編受理</span></div></div></div></div></div></div>
+<div class="save-hint" id="save-hint" style="display: none;"></div>
+</div>
+<script>
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var hint=document.getElementById('save-hint');
+if(isIOS){hint.innerHTML='Safariの共有ボタン（四角から矢印）→「ホーム画面に追加」<br>するとアプリのように使えます';}
+else{hint.style.display='none';}
+
+var LEVELS=[{xp:0,label:'Lv.1 見習い',bar:'#9FE1CB'},{xp:3,label:'Lv.2 研修中',bar:'#5DCAA5'},{xp:6,label:'Lv.3 一人前',bar:'#1D9E75'},{xp:10,label:'Lv.4 頼れる先生',bar:'#378ADD'},{xp:15,label:'Lv.5 内科エキスパート',bar:'#7F77DD'},{xp:20,label:'Lv.MAX 内科専門医',bar:'#BA7517'}];
+var YEARS=[{id:'y1',label:'1 年目',target:{cases:'40 症例',groups:'20 疾患群',rekishi:'10 編登録'}},{id:'y2',label:'2 年目',target:{cases:'80 症例',groups:'45 疾患群',rekishi:'29 編登録'}},{id:'y3',label:'3 年目',target:{cases:'120 症例以上',groups:'56 疾患群以上',rekishi:'29 編受理'}}];
+var MESSAGES=['素晴らしい！一歩前進','よくできました！','その調子！','さすがです！','J-OSLERも喜んでいます','指導医に褒めてもらえそう','病歴要約、書けてますか？','コーヒー飲んで続けよう'];
+var MILESTONES={25:'25% 達成！調子いいです',50:'折り返し！半分クリア',75:'あと少し！75% 通過',100:'全項目コンプリート！'};
+var GLOBAL_SECS=[
+  {id:'cases',title:'症例数・疾患群',color:'#1D9E75',scope:'global',items:[{id:'g_c1',label:'主担当医として 120 症例以上',note:'外来は最大 12（登録症例の 1 割以内）'},{id:'g_c2',label:'56 疾患群以上',note:'詳細は J-OSLER の疾患群一覧表を参照'}]},
+  {id:'rekishi',title:'病歴要約',color:'#378ADD',scope:'global',items:[{id:'g_r1',label:'病歴要約 29 編すべて二次査読受理（accept）済み',note:'外来症例は 7 編以内。各分野の内訳は J-OSLER 参照'}]},
+  {id:'gakujutsu',title:'学術活動',color:'#BA7517',scope:'global',items:[{id:'g_g1',label:'学会発表または論文発表 2 件以上（筆頭者）',note:'症例報告・臨床研究・基礎研究いずれも可'},{id:'g_g2',label:'JMECC（内科救急講習会）受講'}]}
+];
+var YEARLY_SECS=[
+  {id:'academic_y',title:'講習会（年次）',color:'#BA7517',scope:'yearly',items:[{id:'y_a1',label:'内科系学術集会・企画に年 2 回以上参加',note:'日本内科学会講演会、年次講演会、CPC、サブスペ学術集会 等'},{id:'y_a2',label:'医療倫理・医療安全・感染対策講習会 年 2 回以上',note:'異なる組み合わせで年 2 回以上'}]},
+  {id:'hyoka',title:'評価・記録',color:'#7F77DD',scope:'yearly',items:[{id:'y_e1',label:'メディカルスタッフによる 360 度評価（年複数回）'},{id:'y_e2',label:'逆評価（指導医・プログラムへの評価）の実施'}]}
+];
+var state={};try{state=JSON.parse(localStorage.getItem('josler_s3')||'{}');}catch(e){}
+function save(){try{localStorage.setItem('josler_s3',JSON.stringify(state));}catch(e){}}
+var currentYear='y1',lastMP={},recentChecks=[],prevLvIdx=0;
+function gkey(id,scope){return scope==='global'?id:currentYear+'_'+id;}
+function allKeysCurrent(){var k=[];GLOBAL_SECS.forEach(function(s){s.items.forEach(function(i){k.push(i.id);});});YEARLY_SECS.forEach(function(s){s.items.forEach(function(i){k.push(currentYear+'_'+i.id);});});return k;}
+function totalXP(){var x=0;GLOBAL_SECS.forEach(function(s){s.items.forEach(function(i){if(state[i.id])x++;});});YEARS.forEach(function(y){YEARLY_SECS.forEach(function(s){s.items.forEach(function(i){if(state[y.id+'_'+i.id])x++;});});});return x;}
+function getLvIdx(xp){var i=0;LEVELS.forEach(function(l,j){if(xp>=l.xp)i=j;});return i;}
+function getPct(){var k=allKeysCurrent(),d=k.filter(function(k){return state[k];}).length;return k.length?Math.round(d/k.length*100):0;}
+function updateProgress(){var k=allKeysCurrent(),d=k.filter(function(k){return state[k];}).length,t=k.length,pct=t?Math.round(d/t*100):0;var xp=totalXP(),li=getLvIdx(xp),lv=LEVELS[li];document.getElementById('pbar').style.width=pct+'%';document.getElementById('pbar').style.background=lv.bar;document.getElementById('ptxt').textContent=d+' / '+t;var b=document.getElementById('level-badge');b.textContent=lv.label;b.style.background=lv.bar+'33';b.style.color=lv.bar;document.getElementById('xp-text').textContent=xp+' XP';var now=Date.now();recentChecks=recentChecks.filter(function(t){return now-t<60000;});document.getElementById('streak-text').textContent=recentChecks.length>=3?recentChecks.length+' 連続チェック中':'';updateTabBadges();}
+function updateBadge(secId,scope){var all=GLOBAL_SECS.concat(YEARLY_SECS),sec=all.filter(function(s){return s.id===secId;})[0];if(!sec)return;var done=sec.items.filter(function(i){return state[gkey(i.id,scope)];}).length;var b=document.getElementById('badge-'+secId),dot=document.getElementById('dot-'+secId);if(b)b.textContent=done+' / '+sec.items.length;if(dot)dot.style.background=done===sec.items.length?'#1D9E75':sec.color;}
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
+function launchConfetti(){var c=document.getElementById('cc'),ctx=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;var cols=['#1D9E75','#378ADD','#BA7517','#7F77DD','#E24B4A','#EF9F27'],ps=[];for(var i=0;i<90;i++)ps.push({x:Math.random()*c.width,y:-10-Math.random()*40,r:4+Math.random()*5,d:2+Math.random()*3,color:cols[Math.floor(Math.random()*cols.length)],tilt:Math.random()*10-5,ta:0,ts:0.05+Math.random()*0.1});var f=0;function draw(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(function(p){ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*0.5,p.tilt,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();p.y+=p.d;p.x+=Math.sin(f*0.02+p.tilt)*0.8;p.ta+=p.ts;p.tilt=Math.sin(p.ta)*12;});f++;if(f<130)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);}draw();}
+function checkMilestone(){var pct=getPct(),mk=currentYear+'_mp';if(!lastMP[mk])lastMP[mk]=0;var es=Object.keys(MILESTONES);for(var i=0;i<es.length;i++){var p=parseInt(es[i]),m=MILESTONES[es[i]];if(pct>=p&&lastMP[mk]<p){lastMP[mk]=p;(function(m,p){setTimeout(function(){showToast(m);if(p===100)launchConfetti();},300);})(m,p);break;}}}
+function toggleItem(itemId,secId,scope){var k=gkey(itemId,scope);state[k]=!state[k];save();var cb=document.getElementById('cb-'+secId+'-'+itemId),lbl=document.getElementById('lbl-'+secId+'-'+itemId);if(cb)cb.className='item-cb'+(state[k]?' checked':'');if(lbl)lbl.className='item-label'+(state[k]?' done':'');if(state[k]){recentChecks.push(Date.now());var xp=totalXP(),ni=getLvIdx(xp);if(ni>prevLvIdx){var nm=LEVELS[ni].label;setTimeout(function(){showToast('レベルアップ！ '+nm);},200);prevLvIdx=ni;}else{var st=recentChecks.filter(function(t){return Date.now()-t<60000;}).length;if(st===5)showToast('5連続！絶好調ですね');else if(st===10)showToast('10連続！もはやプロ');else if(Math.random()<0.4)showToast(MESSAGES[Math.floor(Math.random()*MESSAGES.length)]);}}updateBadge(secId,scope);updateProgress();checkMilestone();}
+function toggleSection(s){document.getElementById('sec-'+s).classList.toggle('collapsed');}
+function resetCurrent(){YEARLY_SECS.forEach(function(s){s.items.forEach(function(i){state[currentYear+'_'+i.id]=false;});});lastMP[currentYear+'_mp']=0;save();render();}
+function tabProgress(yid){var prev=currentYear;currentYear=yid;var k=allKeysCurrent(),d=k.filter(function(k){return state[k];}).length;currentYear=prev;return d+'/'+k.length;}
+function updateTabBadges(){YEARS.forEach(function(y){var e=document.getElementById('tabbadge-'+y.id);if(e)e.textContent=tabProgress(y.id);});}
+function switchYear(y){currentYear=y;render();}
+function mkSection(sec){var scope=sec.scope,done=sec.items.filter(function(i){return state[gkey(i.id,scope)];}).length;var tag=scope==='global'?'<span class="sec-tag tag-global">3年通じて</span>':'<span class="sec-tag tag-yearly">年次ごと</span>';var div=document.createElement('div');div.className='section';div.id='sec-'+sec.id;var ih=sec.items.map(function(item){var k=gkey(item.id,scope),ch=!!state[k];return'<div class="item" onclick="toggleItem(\''+item.id+'\',\''+sec.id+'\',\''+scope+'\')"><div class="item-cb'+(ch?' checked':'')+'" id="cb-'+sec.id+'-'+item.id+'"></div><div style="flex:1"><div class="item-label'+(ch?' done':'')+'" id="lbl-'+sec.id+'-'+item.id+'">'+item.label+'</div>'+(item.note?'<div class="item-note">'+item.note+'</div>':'')+' </div></div>';}).join('');div.innerHTML='<div class="sec-header" onclick="toggleSection(\''+sec.id+'\')"><div class="sec-dot" id="dot-'+sec.id+'" style="background:'+(done===sec.items.length?'#1D9E75':sec.color)+'"></div><span class="sec-title">'+sec.title+tag+'</span><span class="sec-badge" id="badge-'+sec.id+'">'+done+' / '+sec.items.length+'</span><span class="sec-arrow">▾</span></div><div class="sec-body">'+ih+'</div>';return div;}
+function render(){document.getElementById('tabs').innerHTML=YEARS.map(function(y){return'<button class="tab'+(y.id===currentYear?' active':'')+'" id="tab-'+y.id+'" onclick="switchYear(\''+y.id+'\')">'+y.label+'<span class="tab-badge" id="tabbadge-'+y.id+'">'+tabProgress(y.id)+'</span></button>';}).join('');var cont=document.getElementById('sections');cont.innerHTML='';GLOBAL_SECS.concat(YEARLY_SECS).forEach(function(sec){cont.appendChild(mkSection(sec));});var nd=document.createElement('div');nd.className='section';nd.id='sec-nendo';var ch=YEARS.map(function(y){return'<div class="nendo-card'+(y.id===currentYear?' highlight':'')+'">'+'<div class="nendo-label">'+y.label+(y.id==='y3'?'（修了要件）':'（目安）')+'</div>'+'<div class="nendo-row">症例：<span>'+y.target.cases+'</span></div>'+'<div class="nendo-row">疾患群：<span>'+y.target.groups+'</span></div>'+'<div class="nendo-row">病歴要約：<span>'+y.target.rekishi+'</span></div></div>';}).join('');nd.innerHTML='<div class="sec-header" onclick="toggleSection(\'nendo\')"><div class="sec-dot" style="background:#888"></div><span class="sec-title">年次目安（参考）</span><span class="sec-arrow">▾</span></div><div class="sec-body"><div class="nendo-grid">'+ch+'</div></div>';cont.appendChild(nd);if(!lastMP[currentYear+'_mp'])lastMP[currentYear+'_mp']=getPct();prevLvIdx=getLvIdx(totalXP());updateProgress();}
+render();
+</script>
+
+
+</body></html>
